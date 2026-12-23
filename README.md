@@ -26,7 +26,7 @@ res <- two_step_chull(X, n, m, p, Smin = 1, Smax = 6) # joint selection of S and
 | `CPL0EX.R` | PARAFAC-l0 with exact updates (all the subsets of components are compared, row by row) |
 | `CPL0LAM.R` | PARAFAC-l0 with updates by `L0Learn.fit` |
 | `CpLamPath.R` | Solutions for a decreasing sequence of the tuning parameters, with warm starts |
-| `DimSelectorPenalty.R` | CHull selection |
+| `DimSelectorPenalty.R` | CHull selection, with two ways of computing the convex hull (argument `threeway`) |
 | `TwoStepCHull.R` | Modified two-step CHull procedure |
 | `example.R`, `Data.Rdata` | Application to air pollution data (16 sites, 7 variables, 16 occasions) |
 | `thesims2.R` | Simulation study: design and parallel computation |
@@ -38,7 +38,9 @@ res <- two_step_chull(X, n, m, p, Smin = 1, Smax = 6) # joint selection of S and
 
 - Added the exact updates, the function computing the sequence of solutions and the two-step procedure.
 - `CPL0LAM`: the objective function used by the stopping rule is now the one minimized by `L0Learn.fit`.
-- `DimSelectorPenalty`: the last interior solution is now also compared with its neighbors.
+- `DimSelectorPenalty`: new argument `threeway`. By default, also the last interior solution is
+  compared with its neighbors; `threeway = TRUE` follows the function `DimSelector` of `ThreeWay`,
+  as in the previous version.
 - Simulation study: the reported solutions are those selected along the sequence; added the
   percentage of correctly estimated non-zeros and the exact version of PARAFAC-l0.
 - `Data.Rdata`: replaced with the array analyzed in the application.

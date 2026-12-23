@@ -6,12 +6,16 @@
 # Output: out_st, the solutions on the upper boundary of the convex hull with their st values;
 #         st_max, the selected solution.
 #
-# Correction with respect to the version of June 2026: the last interior solution is now also
-# compared with its neighbors, so that no solution below the convex hull is left.
+# threeway: how the solutions below the convex hull are discarded.
+#   FALSE (default): all the interior solutions are compared with their neighbors, until no
+#                    further solution can be excluded. Used in the simulation study.
+#   TRUE:            as in the function DimSelector of the package ThreeWay, where the last
+#                    interior solution is not compared with its neighbors, so that a solution
+#                    below the convex hull may be kept. Used in the application (example.R).
 
 require(ThreeWay)   # LineCon
 
-DimSelectorPenalty <- function(out, verbose = FALSE)
+DimSelectorPenalty <- function(out, threeway = FALSE, verbose = FALSE)
 {
   tmp1 = nrow(out)
   fpi = sort(unique(out[, 6]))  # distinct numbers of free parameters, increasing
@@ -42,7 +46,7 @@ DimSelectorPenalty <- function(out, verbose = FALSE)
 
   # drop solutions below the line joining their neighbours
   i = 2
-  while (tmp4 > 2 && i <= (tmp4 - 1)) {
+  while (tmp4 > 2 && i <= (tmp4 - 1 - threeway)) {
     f1 = out_best_best[(i - 1), 4]; f2 = out_best_best[i, 4]; f3 = out_best_best[(i + 1), 4]
     fp1 = out_best_best[(i - 1), 6]; fp2 = out_best_best[i, 6]; fp3 = out_best_best[(i + 1), 6]
     if (LineCon(f1, f2, f3, fp1, fp2, fp3) == 0) {
