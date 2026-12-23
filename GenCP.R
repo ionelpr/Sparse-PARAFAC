@@ -69,4 +69,3 @@ GenCP = function(grow){
   
   return(list(Xa = Xa, Atrue = AW, Btrue = BW, Ctrue = CW, I = I, J = J, K = K, S = grow$S, pA = pA, pB = pB, pC = pC, Wa = Wa, Wb = Wb, Wc = Wc, Va = Va, Vb = Vb, Vc = Vc))
 }
-

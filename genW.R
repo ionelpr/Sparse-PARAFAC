@@ -15,4 +15,3 @@ genW = function(n, k, s){ # n = rows; k = columns; s = simplicity, degree of ove
   
   return(W) 
 }
-

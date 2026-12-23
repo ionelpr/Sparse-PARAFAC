@@ -23,4 +23,3 @@ phi = function(a, b){
   }
   return(p)
 }
-
